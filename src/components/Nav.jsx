@@ -50,8 +50,8 @@ const icons = {
 
 export default function Nav() {
   const loc = useLocation();
-  // The refined glass bar applies to the service pages only. Home keeps its own.
-  const lux = services.some((s) => s.path === loc.pathname.replace(/\/?$/, '/'));
+  // The refined glass bar applies to the service and pricing pages only. Home keeps its own.
+  const lux = ['/pricing/', ...services.map((s) => s.path)].includes(loc.pathname.replace(/\/?$/, '/'));
   const tone = useTone(loc.pathname);
   const [open, setOpen] = useState(false);
   const [platform, setPlatform] = useState(false);
@@ -106,6 +106,7 @@ export default function Nav() {
             </AnimatePresence>
           </div>
           <Link to="/#process">How It Works</Link>
+          <NavLink to="/pricing/">Pricing</NavLink>
           <NavLink to="/contact-us/">Contact Us</NavLink>
         </nav>
         <div className="nav-end">
@@ -127,7 +128,7 @@ export default function Nav() {
               aria-label="Mobile" initial="hide" animate="show"
               variants={{ show: { transition: { staggerChildren: 0.035 } } }}
             >
-              {[{ path: '/', name: 'Home' }, ...services, { path: '/#process', name: 'How It Works' }, { path: '/contact-us/', name: 'Contact Us' }].map((s) => (
+              {[{ path: '/', name: 'Home' }, ...services, { path: '/#process', name: 'How It Works' }, { path: '/pricing/', name: 'Pricing' }, { path: '/contact-us/', name: 'Contact Us' }].map((s) => (
                 <motion.div key={s.path} variants={{ hide: { opacity: 0, filter: 'blur(8px)' }, show: { opacity: 1, filter: 'blur(0px)' } }}>
                   <Link to={s.path} onClick={() => setOpen(false)}>{s.name}</Link>
                 </motion.div>

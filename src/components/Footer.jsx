@@ -15,7 +15,7 @@ function Subscribe() {
         subject: 'Subscribe me to Meet Ur Talent updates',
         body: `Please add ${email} to your updates list.`,
       });
-      setStatus({ text: how === 'sent' ? 'You are subscribed.' : 'Your email app has the request ready. Press send to subscribe.' });
+      setStatus({ text: how === 'sent' ? 'You are subscribed.' : 'The request is ready in your email. Press Send there to subscribe.' });
     } catch {
       setStatus({ error: true, text: `That did not go through. Try again, or write to ${company.email}.` });
     }
@@ -52,6 +52,7 @@ export default function Footer() {
           <h2>Company</h2>
           <Link to="/">Home</Link>
           <Link to="/#process">How It Works</Link>
+          <Link to="/pricing/">Pricing</Link>
           <Link to="/contact-us/">Contact Us</Link>
           <Link to={links.demo}>Book a Demo</Link>
         </nav>

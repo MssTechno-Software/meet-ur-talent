@@ -5,6 +5,7 @@ import './styles/base.css';
 import './styles/demos.css';
 import './styles/pages.css';
 import './styles/lux.css';
+import './styles/pricing.css';
 import App from './App';
 
 createRoot(document.getElementById('root')).render(

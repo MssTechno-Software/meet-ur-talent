@@ -13,6 +13,7 @@ const platform = {
   '/candidate-evaluation-reports/': lazy(() => import('./pages/platform/ReportsPage')),
   '/searchable-interview-insights/': lazy(() => import('./pages/platform/InsightsPage')),
 };
+const Pricing = lazy(() => import('./pages/Pricing'));
 const Contact = lazy(() => import('./pages/Contact'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -27,7 +28,7 @@ function ScrollManager() {
 }
 
 export default function App() {
-  const tone = useLocation().pathname.startsWith('/contact-us') ? 'light' : 'dark'; // matches the page about to appear
+  const tone = /^\/(contact-us|pricing)/.test(useLocation().pathname) ? 'light' : 'dark'; // matches the page about to appear
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip" href="#main">Skip to content</a>
@@ -36,6 +37,7 @@ export default function App() {
         <Suspense fallback={<div className="page-wait" data-tone={tone} />}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/pricing" element={<Pricing />} />
             <Route path="/contact-us" element={<Contact />} />
             {services.map((s) => {
               const Redesigned = platform[s.path];

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { company, services, socials } from '../lib/site';
-import { isEmail, submitForm } from '../lib/submit';
+import { isEmail, mailtoLink, submitForm } from '../lib/submit';
 import Ribbons from '../components/Ribbons';
 import Seo from '../components/Seo';
 
@@ -21,6 +21,8 @@ function ContactForm({ topic, t }) {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(null);
 
+  const message = { subject: `${t.title}: ${v.name}`, body: `${v.message}\n\n${v.name}\n${v.email}` };
+
   const onSubmit = async (e) => {
     e.preventDefault();
     const bad = {};
@@ -35,10 +37,7 @@ function ContactForm({ topic, t }) {
     }
     setStatus('busy');
     try {
-      setStatus(await submitForm(import.meta.env.VITE_CONTACT_ENDPOINT, { ...v, topic: topic || 'general' }, {
-        subject: `${t.title}: ${v.name}`,
-        body: `${v.message}\n\n${v.name}\n${v.email}`,
-      }));
+      setStatus(await submitForm(import.meta.env.VITE_CONTACT_ENDPOINT, { ...v, topic: topic || 'general' }, message));
     } catch {
       setStatus('error');
     }
@@ -63,7 +62,7 @@ function ContactForm({ topic, t }) {
       <button type="submit" className="btn btn-primary" disabled={status === 'busy'}>{status === 'busy' ? 'Sending' : t.action}</button>
       <p role="status" className={`form-status ${status === 'error' ? 'is-error' : ''}`}>
         {status === 'sent' && 'Message sent. We will reply by email.'}
-        {status === 'email' && <>Your email app has the message ready. Press send there to reach us. If nothing opened, write to {mail}.</>}
+        {status === 'email' && <>Your message is ready in your email. Press Send there to reach us. Not using Gmail? <a href={mailtoLink(message)}>Open your email app</a> or write to {mail}.</>}
         {status === 'error' && <>The message did not go through. Try again, or write to {mail}.</>}
       </p>
     </form>

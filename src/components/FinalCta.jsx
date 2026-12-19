@@ -9,6 +9,7 @@ const place = (w, h) => (w < 760
 export default function FinalCta({
   title = 'Your Next Great Hire\nStarts Here.',
   text = 'Transform your recruitment workflow with intelligent AI-powered hiring.',
+  actions = [['Book a Demo', links.demo], ['Get Started', links.start]],
 }) {
   return (
     <section className="final-cta" data-tone="dark">
@@ -18,8 +19,7 @@ export default function FinalCta({
           <h2><Lines text={title} /></h2>
           <p>{text}</p>
           <div className="btn-row">
-            <Button to={links.demo}>Book a Demo</Button>
-            <Button to={links.start} kind="glass">Get Started</Button>
+            {actions.map(([label, to], i) => <Button key={label} to={to} kind={i ? 'glass' : 'primary'}>{label}</Button>)}
           </div>
         </Focus>
       </div>
