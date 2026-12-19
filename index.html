@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1030" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      /* Opening logo animation. Inline so it paints before the app has loaded. */
+      #intro { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: clamp(30px, 4.6vh, 46px); }
+      #intro ~ #root { display: none; } /* keeps heavy page scenes asleep while the logo plays */
+      #intro.is-waking ~ #root { display: block; }
+      #intro-bg { position: absolute; inset: 0; background: radial-gradient(60% 55% at 50% 42%, #fff, transparent), linear-gradient(160deg, #eef3fb, #dbe6f8 60%, #e6e9f6); }
+      #intro-logo { position: relative; width: clamp(150px, 22vmin, 230px); aspect-ratio: 841 / 781; transform-origin: 0 0; will-change: transform; }
+      #intro canvas { position: absolute; left: -11.891%; top: -26.889%; width: 123.782%; height: 139.565%; } /* room for the hop and the shadow */
+      #intro p { position: relative; margin: 0; padding: 0.1em 0.2em 0.2em; text-align: center; white-space: nowrap; color: #0b0f1f; font: 600 clamp(2.1rem, 6vmin, 3.5rem)/1.1 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif; letter-spacing: -0.035em; opacity: 0; will-change: transform, opacity; }
+    </style>
+    <noscript><style>#intro { display: none; }</style></noscript>
+  </head>
+  <body>
+    <div id="intro" aria-hidden="true">
+      <div id="intro-bg"></div>
+      <div id="intro-logo"><canvas></canvas></div>
+      <p>Meet Ur Talent</p>
+    </div>
+    <script>
+      (function () {
+        var intro = document.getElementById('intro');
+        var $ = function (q) { return intro.querySelector(q); };
+        var logoBox = $('#intro-logo'), word = $('p'), bg = $('#intro-bg'), canvas = $('canvas');
+        // Drawn on the processor, not the graphics chip: a first visit would stall while the chip prepares each effect
+        var c = canvas.getContext('2d', { willReadFrequently: true });
+        var unit = logoBox.offsetWidth / 841 * Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.round(1041 * unit);
+        canvas.height = Math.round(1090 * unit);
+        var blend = function (x0, y0, x1, y1, stops) {
+          var g = c.createLinearGradient(x0, y0, x1, y1);
+          stops.forEach(function (s, i) { g.addColorStop(i / (stops.length - 1), s); });
+          return g;
+        };
+        var clear = 'rgba(255,255,255,0)';
+        // Arch centre, the side its ball starts on, where its head lands, and its colours: purple first, blue on top
+        var parts = [
+          { x: 694, side: 1, head: 694, ball: '#6450a0', ink: blend(540, 0, 914, 0, ['#6450a0', '#a95ca0']) },
+          { x: 387, side: -1, head: 387, ball: '#69b5d1', ink: blend(167, 0, 607, 0, ['#69b5d1', '#4860ab']) },
+        ];
+        var R = 153.5, LEG = 216, BEND = Math.PI * R, len = LEG * 2 + BEND;
+        var shine = blend(-160, 0, 160, 60, [clear, 'rgba(255,255,255,.75)', clear]);
+        var shade = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+        shade.addColorStop(0, 'rgba(51,68,122,.3)');
+        shade.addColorStop(1, 'rgba(51,68,122,0)');
+        var outline = new Path2D('M167 780V564a220 220 0 0 1 373.5-157A220 220 0 0 1 914 564V780a66.5 66.5 0 0 1-133 0V564a87 87 0 0 0-174 0V780a66.5 66.5 0 0 1-133 0V564a87 87 0 0 0-174 0V780a66.5 66.5 0 0 1-133 0Z');
+        parts.forEach(function (p) { outline.moveTo(p.head + 87, 192); outline.arc(p.head, 192, 87, 0, 7); });
+        var along = function (p, d) { // point on the arch after distance d
+          if (d < LEG) return { x: p.x + p.side * R, y: 780 - d };
+          if (d > LEG + BEND) return { x: p.x - p.side * R, y: 564 + d - LEG - BEND };
+          var a = (d - LEG) / R;
+          return { x: p.x + p.side * R * Math.cos(a), y: 564 - R * Math.sin(a) };
+        };
+        var DRAW = 900, HOP = 560, MEET = 100 + DRAW, LAND = MEET + HOP, HOLD = 2350, EXIT = 520;
+        var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+        var inOut = function (v) { return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+        var out = function (v) { return 1 - Math.pow(1 - v, 4); };
+        // A hit that rings and settles: 0 at the moment of impact
+        var ring = function (ms, size) { return ms < 0 ? 0 : size * Math.exp(-ms / 130) * Math.sin(ms / 42); };
+
+        function build(t) {
+          var draw = inOut(clamp((t - 100) / DRAW)), u = clamp((t - MEET) / HOP), pop = out(clamp(t / 260));
+          var give = 1 - ring(t - MEET, 0.05) - ring(t - LAND, 0.09);
+          c.setTransform(unit, 0, 0, unit, -20 * unit, 125 * unit);
+          c.clearRect(20, -125, 1041, 1090);
+          c.save(); // shadow on the ground
+          c.globalAlpha = draw;
+          c.translate(540, 878);
+          c.scale(470, 46);
+          c.fillStyle = shade;
+          c.beginPath();
+          c.arc(0, 0, 1, 0, 7);
+          c.fill();
+          c.restore();
+          if (draw > 0) {
+            c.save();
+            c.translate(0, 846 * (1 - give));
+            c.scale(1, give);
+            c.lineWidth = 133;
+            c.lineCap = 'round';
+            parts.forEach(function (p) {
+              var d = len * draw, a = Math.min(Math.max(d - LEG, 0) / R, Math.PI);
+              c.strokeStyle = p.ink;
+              c.beginPath();
+              c.moveTo(p.x + p.side * R, 780);
+              c.lineTo(p.x + p.side * R, 780 - Math.min(d, LEG));
+              if (a > 0) p.side > 0 ? c.arc(p.x, 564, R, 0, -a, true) : c.arc(p.x, 564, R, Math.PI, Math.PI + a);
+              if (d > LEG + BEND) c.lineTo(p.x - p.side * R, 564 + d - LEG - BEND);
+              c.stroke();
+            });
+            c.restore();
+          }
+          parts.forEach(function (p) {
+            var at = along(p, len * draw), x = at.x, y = at.y, sy = 1;
+            if (u > 0) { // thrown up from the meeting point under gravity, landing as a head
+              x = 540.5 + (p.head - 540.5) * u;
+              y = 780 - 588 * u - 1680 * u * (1 - u);
+              sy = u < 1 ? 1 + 0.2 * Math.abs(2 * u - 1.35) : 1 - ring(t - LAND, 0.34);
+            }
+            c.fillStyle = p.ball;
+            c.globalAlpha = pop;
+            c.beginPath();
+            c.ellipse(x, y + 87 * (1 - sy), 87 * pop * (2 - sy), 87 * pop * sy, 0, 0, 7);
+            c.fill();
+          });
+          c.globalAlpha = 1;
+          var g = clamp((t - LAND - 60) / 640);
+          if (g > 0 && g < 1) {
+            c.save();
+            c.clip(outline);
+            c.transform(1, 0, Math.tan(-Math.PI / 10), 1, 1300 * inOut(g) - 100, 0);
+            c.fillStyle = shine;
+            c.fillRect(-160, 0, 320, 1000);
+            c.restore();
+          }
+          // The name is one line, uncovered left to right while it settles into place
+          var w = clamp((t - LAND + 60) / 620);
+          word.style.opacity = clamp(w * 4);
+          word.style.clipPath = w < 1 ? 'inset(0 ' + 100 * (1 - inOut(w)) + '% 0 0)' : '';
+          word.style.transform = 'translateY(' + 14 * (1 - out(w)) + 'px)';
+        }
+        function leave(v, from, to) {
+          var e = inOut(v);
+          if (to) logoBox.style.transform = 'translate(' + (to.left - from.left) * e + 'px,' + (to.top - from.top) * e + 'px) scale(' + (1 + (to.width / from.width - 1) * e) + ')';
+          word.style.opacity = 1 - clamp(v * 2.6);
+          bg.style.opacity = 1 - clamp(v * 1.25 - 0.1);
+        }
+
+        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var start = performance.now(), last = start, t = 0, waking = 0, leaving = 0, gone = 0, from, to, skip = false;
+        var onSkip = function () { skip = true; };
+        addEventListener('pointerdown', onSkip);
+        addEventListener('keydown', onSkip);
+        function end() {
+          intro.remove();
+          dispatchEvent(new Event('intro:done'));
+          removeEventListener('pointerdown', onSkip);
+          removeEventListener('keydown', onSkip);
+        }
+        function frame(now) {
+          t += Math.min(Math.max(now - last, 0), 40); // a busy moment pauses the motion instead of skipping it
+          last = now;
+          if (!leaving) {
+            build(calm ? 9999 : t);
+            // Wait for the page itself on a slow connection, but never hold anyone for more than 10 seconds
+            var logo = document.querySelector('.nav-logo img');
+            var ready = logo && !document.querySelector('.page-wait');
+            if (!waking && ((ready && (calm || skip || t >= HOLD - 160 || now - start > 3000)) || now - start > 10000)) {
+              // Wake the page just before the exit, so its first heavy frame lands while the logo is still
+              waking = now;
+              t = Math.max(t, HOLD); // on a struggling device, go straight to the finished logo
+              intro.className = 'is-waking';
+              dispatchEvent(new Event('resize'));
+              var target = location.hash && document.getElementById(location.hash.slice(1));
+              if (target) target.scrollIntoView({ behavior: 'instant' });
+            } else if (waking && now - waking >= 160) {
+              leaving = now;
+              from = logoBox.getBoundingClientRect();
+              to = calm || !logo ? null : logo.getBoundingClientRect();
+              intro.style.pointerEvents = 'none';
+            }
+          } else {
+            gone += Math.min(now - leaving, 120);
+            leaving = now;
+            var v = clamp(gone / EXIT);
+            leave(v, from, to);
+            if (calm) intro.style.opacity = 1 - v;
+            if (v === 1) return end();
+          }
+          requestAnimationFrame(frame);
+        }
+        build(calm ? 9999 : 0);
+        requestAnimationFrame(frame);
+      })();
+    </script>
+    <div id="root"></div>
+    <noscript>
+      Meet Ur Talent screens resumes and runs first-round interviews with AI. Please enable
+      JavaScript to view this site, or write to info@meeturtalent.com.
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
