@@ -1,7 +1,7 @@
 // Every commercial figure and plan inclusion on the Pricing page lives here.
 // Service copy restates capabilities described on meeturtalent.com. Keep it factual.
-const screening = { price: '₹75,000', unit: 'per role' };
-const firstRound = { price: '₹3,00,000', unit: 'per hire' };
+const screening = { price: '$3,000', unit: 'per role' };
+const firstRound = { price: '$9,000', unit: 'per hire' };
 
 export const plans = [
   {

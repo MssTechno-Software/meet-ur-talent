@@ -1,4 +1,7 @@
 /* Pricing page. Builds on the .lx system in lux.css; everything is scoped to .pz */
+/* Large prices only. Newsreader cut down to the dollar sign, figures, comma and point */
+@font-face { font-family: 'Newsreader Prices'; font-weight: 200 800; font-display: swap; src: url('../assets/fonts/newsreader-prices.woff2') format('woff2'); }
+
 .pz h1 { font-size: clamp(2.8rem, 5vw, 5.1rem); }
 .pz h1 em, .pz h2 em { font-style: normal; color: #667085; }
 .pz h1 em { width: fit-content; padding-bottom: 0.12em; color: transparent; background: linear-gradient(95deg, #1f6fff, #4a5cf0 50%, #8a55d8); background-clip: text; -webkit-background-clip: text; }
@@ -20,7 +23,7 @@
 @keyframes pz-float { from { transform: translateY(-7px); } to { transform: translateY(8px); } }
 .pz-pane b { font-size: 1.18rem; letter-spacing: -0.02em; }
 .pz-pane small { margin-top: 3px; font-size: 0.97rem; color: #4b5775; }
-.pz-pane strong { margin-top: auto; padding-top: 34px; font-size: clamp(2.6rem, 3.8vw, 3.5rem); font-weight: 540; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
+.pz-pane strong { margin-top: auto; padding-top: 34px; font-size: clamp(2.6rem, 3.8vw, 3.5rem); font-weight: 540; line-height: 1; white-space: nowrap; }
 .pz-pane > span { margin-top: 6px; color: #4b5775; }
 .pz .pz-pane:last-child { color: #fff; background: radial-gradient(110% 80% at 0 0, rgba(255, 255, 255, 0.4), transparent 55%), linear-gradient(150deg, rgba(70, 130, 255, 0.93), rgba(26, 79, 240, 0.93) 60%, rgba(88, 64, 220, 0.93)); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 40px 70px -26px rgba(34, 66, 220, 0.75); }
 .pz-pane:last-child small, .pz-pane:last-child > span { color: #e6edff; }
@@ -58,8 +61,9 @@
 .pz-line { margin-top: 6px; font-size: clamp(1.15rem, 1.5vw, 1.35rem); font-weight: 540; letter-spacing: -0.02em; line-height: 1.3; color: var(--lead); }
 .pz-text { margin-top: 20px; min-height: 4.6em; max-width: 29rem; color: var(--soft); text-wrap: pretty; }
 .pz-price { width: 100%; margin: 26px 0 28px; padding-top: 28px; border-top: 1px solid var(--edge); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.pz-price strong { font-size: clamp(2.9rem, 4.7vw, 4.4rem); font-weight: 540; letter-spacing: -0.058em; line-height: 1; white-space: nowrap; }
-.pz-price span { font-weight: 560; color: var(--soft); }
+.pz-price strong { font-size: clamp(2.9rem, 4.7vw, 4.4rem); font-weight: 540; line-height: 1; white-space: nowrap; }
+.pz .pz-amount { font-family: 'Newsreader Prices', Georgia, serif; font-weight: 400; font-optical-sizing: auto; font-variant-numeric: lining-nums; letter-spacing: -0.025em; }
+.pz-price > span { font-weight: 560; color: var(--soft); }
 .pz-screening .btn-primary { background: var(--ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 14px 28px -16px rgba(18, 24, 38, 0.8); }
 .pz-screening .btn-primary:hover { background: #303644; }
 .pz-card h4 { margin: 0; font-size: 0.98rem; font-weight: 600; }

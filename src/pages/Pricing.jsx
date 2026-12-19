@@ -46,7 +46,7 @@ function Plans() {
                 </div>
               </div>
               <p className="pz-text">{p.text}</p>
-              <p className="pz-price"><strong>{p.price}</strong> <span>{p.unit}</span></p>
+              <p className="pz-price"><strong className="pz-amount">{p.price}</strong> <span>{p.unit}</span></p>
               <Button to={links.start}>{p.cta}</Button>
               <h4>What is included</h4>
               <ul>
@@ -163,7 +163,7 @@ export default function Pricing() {
           <motion.div className="pz-panes" {...rise(0.35)}>
             {plans.map((p) => (
               <Link key={p.id} className="pz-pane lx-glass" to="/pricing/#plans">
-                <b>{p.name}</b><small>{p.line}</small><strong>{p.price}</strong><span>{p.unit}</span>
+                <b>{p.name}</b><small>{p.line}</small><strong className="pz-amount">{p.price}</strong><span>{p.unit}</span>
               </Link>
             ))}
           </motion.div>
