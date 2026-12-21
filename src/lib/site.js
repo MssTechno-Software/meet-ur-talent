@@ -15,7 +15,6 @@ export const socials = [];
 export const links = {
   demo: '/contact-us/?topic=demo',
   start: '/contact-us/?topic=start',
-  signIn: import.meta.env.VITE_SIGN_IN_URL || '/contact-us/?topic=sign-in',
 };
 
 export const services = [

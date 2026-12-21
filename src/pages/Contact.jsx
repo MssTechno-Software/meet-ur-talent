@@ -8,7 +8,6 @@ import Seo from '../components/Seo';
 const topics = {
   demo: { title: 'Book a demo', text: 'Tell us what you are hiring for, and we will show you how it would run.', message: 'I would like to book a demo. We are hiring for ', action: 'Request a demo' },
   start: { title: 'Get started', text: 'Share a little about your team and the roles you want to fill.', message: 'I would like to get started with Meet Ur Talent. ', action: 'Send request' },
-  'sign-in': { title: 'Account access', text: 'Tell us the email on your account and we will help you sign in.', message: 'I need access to my Meet Ur Talent account. ', action: 'Request access' },
 };
 const general = { title: 'Contact us', text: 'Questions about screening, interviews or your hiring process? Ask away.', message: '', action: 'Send message' };
 

@@ -34,11 +34,6 @@ function useTone(pathname) {
   return tone;
 }
 
-const SignIn = ({ className }) =>
-  /^https?:/.test(links.signIn)
-    ? <a className={className} href={links.signIn}>Sign In</a>
-    : <Link className={className} to={links.signIn}>Sign In</Link>;
-
 const icons = {
   '/ai-resume-screening/': 'M6 3h8l4 4v14H6zM9 11h6M9 15h6',
   '/ai-candidate-scoring/': 'M5 20v-6M12 20V4M19 20v-9',
@@ -110,7 +105,6 @@ export default function Nav() {
           <NavLink to="/contact-us/">Contact Us</NavLink>
         </nav>
         <div className="nav-end">
-          <SignIn className="nav-signin" />
           <Button to={links.demo}>Book a Demo</Button>
           <button
             type="button" ref={burger} className={`burger ${open ? 'is-open' : ''}`} aria-expanded={open}
@@ -136,7 +130,6 @@ export default function Nav() {
             </motion.nav>
             <div className="mobile-actions">
               <Button to={links.demo}>Book a Demo</Button>
-              <SignIn className="btn btn-glass" />
             </div>
           </motion.div>
         )}

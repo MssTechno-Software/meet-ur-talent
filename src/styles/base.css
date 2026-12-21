@@ -140,9 +140,9 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 .nav-light .nav-bar::before { background: linear-gradient(140deg, #fff, rgba(120, 140, 190, 0.3)); }
 .nav-logo { display: flex; text-decoration: none; justify-self: start; border-radius: 12px; }
 .nav-links { display: flex; gap: 2px; }
-.nav-links > a, .nav-drop > button, .nav-signin { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px; border-radius: 999px; text-decoration: none; font-weight: 540; font-size: 0.98rem; transition: background-color 0.2s; }
-.nav-links > a:hover, .nav-drop > button:hover, .nav-signin:hover, .nav-links > a.active { background: rgba(255, 255, 255, 0.13); }
-.nav-light .nav-links > a:hover, .nav-light .nav-drop > button:hover, .nav-light .nav-signin:hover, .nav-light .nav-links > a.active { background: rgba(20, 40, 110, 0.08); }
+.nav-links > a, .nav-drop > button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px; border-radius: 999px; text-decoration: none; font-weight: 540; font-size: 0.98rem; transition: background-color 0.2s; }
+.nav-links > a:hover, .nav-drop > button:hover, .nav-links > a.active { background: rgba(255, 255, 255, 0.13); }
+.nav-light .nav-links > a:hover, .nav-light .nav-drop > button:hover, .nav-light .nav-links > a.active { background: rgba(20, 40, 110, 0.08); }
 .nav-drop { position: relative; }
 .nav-drop > button svg { transition: transform 0.25s; }
 .nav-drop > button[aria-expanded='true'] svg { transform: rotate(180deg); }
@@ -165,11 +165,11 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 .burger.is-open i:last-child { transform: rotate(-45deg); }
 .mobile-menu { display: none; }
 
-@media (min-width: 1001px) and (max-width: 1120px) { .nav-links > a, .nav-drop > button, .nav-signin { padding-inline: 11px; } }
+@media (min-width: 1001px) and (max-width: 1120px) { .nav-links > a, .nav-drop > button { padding-inline: 11px; } }
 @media (max-width: 1000px) {
   .nav { top: 10px; }
   .nav-bar { grid-template-columns: 1fr auto; height: 60px; padding-inline: 16px 6px; }
-  .nav-links, .nav-signin { display: none; }
+  .nav-links { display: none; }
   .burger { display: block; }
   .mobile-menu {
     position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; overflow-y: auto;
